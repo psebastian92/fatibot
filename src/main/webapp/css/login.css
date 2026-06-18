@@ -1,0 +1,178 @@
+/* ============================================================
+   Fati — Login institucional
+   Instituto Ntra. Sra. de Fátima
+   ============================================================ */
+
+:root {
+    --rojo:       #D0201A;
+    --rojo-dark:  #A8180E;
+    --rojo-light: #fce8e8;
+    --gris-bg:    #f2f2f2;
+    --borde:      #e5e5e5;
+    --texto:      #222222;
+    --texto-muted:#777777;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: var(--gris-bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+/* ------ CARD ------ */
+.login-wrapper {
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.10);
+    overflow: hidden;
+}
+
+/* ------ HEADER ------ */
+.login-header {
+    background: var(--rojo);
+    padding: 12px 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+}
+
+.login-logo-small {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #fff;
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    border: 2px solid rgba(255,255,255,0.4);
+}
+
+.login-fati-icon {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    animation: salto 1.2s ease-in-out infinite;
+    margin-top: 0;
+}
+
+@keyframes salto {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+}
+
+.login-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.login-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* ------ ERROR ------ */
+.login-error {
+    background: var(--rojo-light);
+    border-left: 4px solid var(--rojo);
+    color: var(--rojo-dark);
+    padding: 10px 16px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ------ FORM ------ */
+.login-form {
+    padding: 28px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto);
+}
+
+.form-group input {
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    outline: none;
+    color: var(--texto);
+    background: #fafafa;
+    transition: border-color 0.15s;
+}
+
+.form-group input:focus {
+    border-color: var(--rojo);
+    background: #fff;
+}
+
+.login-btn {
+    margin-top: 4px;
+    background: var(--rojo);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    letter-spacing: 0.3px;
+}
+
+.login-btn:hover  { background: var(--rojo-dark); }
+.login-btn:active { transform: scale(0.98); }
+
+
+
+/* ------ AVISO ------ */
+.login-aviso {
+    font-size: 11px;
+    color: var(--texto-muted);
+    text-align: center;
+    padding: 0 24px 20px;
+    line-height: 1.5;
+}
+
+/* ------ RESPONSIVE ------ */
+@media (max-width: 440px) {
+    .login-card { border-radius: 0; }
+    body { padding: 0; align-items: stretch; }
+    .login-wrapper { max-width: 100%; }
+    .login-fati-icon { width: 60px; height: 60px; }
+}
